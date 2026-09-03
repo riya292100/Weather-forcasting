@@ -3,141 +3,1288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherWise Forecast</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Forensic Weather Reports & Meteorology | OpWeather for Business</title>
+    
+    <!-- Meta & SEO Tags -->
+    <meta name="description" content="Court-trusted forensic analysis and certified meteorological reports for claims, litigation, and investigations—fast, defensible, and precise. Certified Consulting Meteorologists (CCM).">
+    <meta name="keywords" content="certified weather report, forensic weather expert, legal meteorology, court admissible weather reports, forensic weather analysis, historical weather data, slip and fall weather, hail damage verification">
+    <meta name="author" content="OpWeather for Business">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Forensic Weather Reports & Meteorology | OpWeather for Business">
+    <meta property="og:description" content="Court-trusted forensic analysis and certified reports for claims, litigation, and investigations.">
+    <meta property="og:site_name" content="OpWeather for Business">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Leaflet Interactive Map Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-gradient-to-br from-blue-500 to-blue-700 min-h-screen text-white transition-all duration-500">
-    <div class="container mx-auto px-4 py-8 max-w-6xl">
-        <!-- Header -->
-        <header class="text-center mb-8">
-            <h1 class="text-4xl font-bold mb-2 flex items-center justify-center gap-3">
-                <i data-lucide="cloud-sun" class="w-10 h-10"></i>
-                WeatherWise Forecast
-            </h1>
-            <p class="text-blue-100">Real-time weather updates for any city worldwide</p>
-        </header>
+<body>
 
-        <!-- API Key Input Section -->
-        <div id="apiKeySection" class="mb-6 bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 max-w-md mx-auto shadow-xl">
-            <div class="flex items-center gap-2 mb-3 text-yellow-300">
-                <i data-lucide="key" class="w-5 h-5"></i>
-                <span class="font-semibold">API Key Required</span>
+    <!-- ==========================================================================
+         Announcement / Network Status Bar
+         ========================================================================== -->
+    <div class="top-announcement-bar">
+        <div class="container announcement-inner">
+            <div class="network-status">
+                <span class="pulse-dot"></span>
+                <span>Operational Forensic Doppler Network: <strong>160+ NEXRAD Sites Online</strong> | 1940–Present Archive Active</span>
             </div>
-            <p class="text-sm text-blue-100 mb-4">Enter your OpenWeather API key to get started. Get one for free at openweathermap.org</p>
-            <input type="text" id="apiKeyInput" placeholder="Paste your API key here" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-white/50 mb-3">
-            <button onclick="saveApiKey()" class="w-full bg-white text-blue-600 font-bold py-3 rounded-lg hover:bg-blue-50 transition transform hover:scale-105 duration-200 shadow-lg">
-                Start Using App
-            </button>
+            <div class="top-bar-links">
+                <a href="#weather-map"><i data-lucide="map-pin" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Live Radar Map</a>
+                <span>|</span>
+                <a href="https://www.google.com/maps/search/weather" target="_blank" rel="noopener noreferrer"><i data-lucide="map" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Google Maps Weather</a>
+                <span>|</span>
+                <a href="#specs"><i data-lucide="shield-check" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Admissibility</a>
+                <span>|</span>
+                <a href="#consultation">CCM Hotline: <strong>(800) 566-1211</strong></a>
+            </div>
         </div>
+    </div>
 
-        <!-- Search Section -->
-        <div id="searchSection" class="hidden mb-8 max-w-md mx-auto">
-            <div class="relative group">
-                <input type="text" id="cityInput" placeholder="Search for a city (e.g., London, Tokyo, New York)..." 
-                    class="w-full px-6 py-4 rounded-full bg-white/20 backdrop-blur-md border border-white/30 placeholder-white/70 text-white focus:outline-none focus:ring-2 focus:ring-white/50 text-lg shadow-lg transition-all duration-300 group-hover:bg-white/30">
-                <button onclick="searchWeather()" class="absolute right-2 top-2 bg-white text-blue-600 p-2 rounded-full hover:bg-blue-50 transition-all duration-200 shadow-md hover:shadow-lg hover:scale-110">
-                    <i data-lucide="search" class="w-6 h-6"></i>
+    <!-- ==========================================================================
+         Site Header & Main Navigation
+         ========================================================================== -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <!-- Brand Logo -->
+            <a href="#" class="brand-logo-wrap" aria-label="OpWeather for Business Homepage">
+                <div class="logo-icon">
+                    <i data-lucide="sun-medium" style="width:24px;height:24px;"></i>
+                </div>
+                <div class="logo-text-group">
+                    <div class="logo-title">OpWeather <span>Forensics</span></div>
+                    <div class="logo-sub">For Business & Litigation</div>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <a href="#weather-map" class="nav-link"><span class="badge badge-brand" style="padding:2px 8px;font-size:0.68rem;margin-right:4px;">LIVE</span>Radar Map</a>
+                <a href="#differentiator" class="nav-link">Why We're Different</a>
+                <a href="#value-prop" class="nav-link">Advantage</a>
+                <a href="#case-types" class="nav-link">Case Types</a>
+                <a href="#simulator" class="nav-link">Report Simulator</a>
+                <a href="#specs" class="nav-link">Technical Specs</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+            </nav>
+
+            <!-- Actions & Search Trigger -->
+            <div class="nav-actions">
+                <button class="btn-icon" id="searchTriggerBtn" title="Search Forensic Knowledge Base" aria-label="Search">
+                    <i data-lucide="search" style="width:18px;height:18px;"></i>
+                </button>
+                <a href="#consultation" class="btn btn-primary btn-sm">
+                    <i data-lucide="user-check" style="width:16px;height:16px;"></i>
+                    Talk to a Meteorologist
+                </a>
+                <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Mobile Menu">
+                    <i data-lucide="menu" style="width:20px;height:20px;"></i>
                 </button>
             </div>
         </div>
+    </header>
 
-        <!-- Loading State -->
-        <div id="loading" class="hidden text-center py-12">
-            <div class="animate-spin rounded-full h-16 w-16 border-4 border-white border-t-transparent mx-auto shadow-lg"></div>
-            <p class="mt-4 text-lg animate-pulse">Fetching weather data...</p>
-        </div>
+    <main>
+        <!-- ==========================================================================
+             Hero Section
+             ========================================================================== -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge-group">
+                        <span class="badge badge-brand"><i data-lucide="award" style="width:14px;height:14px;"></i> AMS Certified Consulting Meteorologists</span>
+                        <span class="badge badge-green"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Daubert & Frye Admissible</span>
+                    </div>
 
-        <!-- Error Message -->
-        <div id="errorMessage" class="hidden bg-red-500/80 backdrop-blur-md rounded-xl p-4 mb-6 text-center border border-red-400/50 max-w-md mx-auto shadow-lg transform transition-all duration-300">
-            <i data-lucide="alert-circle" class="w-6 h-6 inline-block mr-2"></i>
-            <span id="errorText" class="font-medium">City not found. Please try again.</span>
-        </div>
+                    <h1 class="hero-title">
+                        Most Attorneys Get a Report. <br>
+                        Our Clients Get a <span class="highlight">Meteorologist</span> in Their Corner.
+                    </h1>
 
-        <!-- Current Weather Display -->
-        <div id="currentWeather" class="hidden">
-            <!-- Main Weather Card -->
-            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 mb-6 border border-white/20 shadow-2xl transform transition-all duration-500 hover:scale-[1.02]">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-                    <div class="text-center md:text-left flex-1">
-                        <div class="flex items-center justify-center md:justify-start gap-3 mb-2">
-                            <i data-lucide="map-pin" class="w-5 h-5 text-blue-200"></i>
-                            <h2 id="cityName" class="text-3xl md:text-4xl font-bold">City Name</h2>
+                    <p class="hero-subtitle">
+                        OpWeather's certified forensic meteorologists do not just deliver raw data. They pinpoint which atmospheric facts dictate liability, why they matter under the law, and will defend their findings in deposition and trial.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#consultation" class="btn btn-primary btn-lg">
+                            <i data-lucide="file-badge-2" style="width:20px;height:20px;"></i>
+                            Talk to a Forensic Meteorologist
+                        </a>
+                        <a href="#simulator" class="btn btn-secondary btn-lg">
+                            <i data-lucide="play-circle" style="width:20px;height:20px;"></i>
+                            Test Interactive Report Demo
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-row">
+                        <div class="trust-item">
+                            <i data-lucide="shield"></i>
+                            <span>100% Admissible in all U.S. Jurisdictions</span>
                         </div>
-                        <p id="currentDate" class="text-blue-200 mb-6 text-lg">Date</p>
-                        
-                        <div class="flex items-center justify-center md:justify-start gap-6">
-                            <div class="weather-icon-float">
-                                <img id="weatherIcon" src="" alt="Weather icon" class="w-24 h-24 drop-shadow-lg">
-                            </div>
-                            <div>
-                                <p id="temperature" class="text-7xl font-bold tracking-tighter">--°C</p>
-                                <p id="description" class="text-2xl capitalize font-medium mt-1">--</p>
-                            </div>
+                        <div class="trust-item">
+                            <i data-lucide="clock"></i>
+                            <span>24–48 Hour Certified Delivery</span>
+                        </div>
+                        <div class="trust-item">
+                            <i data-lucide="scale"></i>
+                            <span>Over $1 Billion in Client Case Wins</span>
                         </div>
                     </div>
+                </div>
+
+                <!-- Hero Interactive Visual: Dual-Pol Doppler Radar & Lightning Telemetry -->
+                <div class="hero-visual-card">
+                    <div class="card-top-bar">
+                        <div class="radar-status">
+                            <span class="pulse-dot"></span>
+                            <span>NEXRAD Dual-Pol Level II • Composite Reflectivity</span>
+                        </div>
+                        <span class="badge badge-blue">Case Reconstruction</span>
+                    </div>
+
+                    <div class="radar-canvas-wrap">
+                        <canvas id="heroRadarCanvas"></canvas>
+                        <div class="radar-overlay-badge">
+                            <i data-lucide="map-pin" style="width:14px;height:14px;color:#f05514;"></i>
+                            <span>Site-Specific Lat: 40.7128° N, Long: -74.0060° W</span>
+                        </div>
+                        <div class="radar-scale">
+                            <span>Peak Reflectivity: 62.5 dBZ (Severe Hail)</span>
+                        </div>
+                    </div>
+
+                    <div class="card-metrics-grid">
+                        <div class="metric-pill">
+                            <span class="label">Hail Diameter</span>
+                            <span class="val" style="color:#f87171;">2.25 in (Hen Egg)</span>
+                        </div>
+                        <div class="metric-pill">
+                            <span class="label">Peak Microburst</span>
+                            <span class="val" style="color:#fbbf24;">68 mph Gust</span>
+                        </div>
+                        <div class="metric-pill">
+                            <span class="label">Lightning Proximity</span>
+                            <span class="val" style="color:#38bdf8;">0.18 mi (68 kA)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Stats Bar Section
+             ========================================================================== -->
+        <section class="stats-section">
+            <div class="container stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">7,000<span>+</span></div>
+                    <div class="stat-label">Forensic Reports Delivered Nationwide</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">100<span>s</span></div>
+                    <div class="stat-label">Trial & Deposition Testimonies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">40<span>+</span></div>
+                    <div class="stat-label">Years Average Experience per CCM</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">100<span>%</span></div>
+                    <div class="stat-label">Court Admissibility Track Record</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Why OpWeather Forensics is Different (Interactive Tabs)
+             ========================================================================== -->
+        <section class="differentiator-section" id="differentiator">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Unrivaled Legal Scientific Advantage</span>
+                    <h2 class="section-title">Why OpWeather For Forensics Is Different</h2>
+                    <p class="section-desc">A weather report alone will not win your case. Expert scientific interpretation, trial preparation, and instant brand credibility will.</p>
+                </div>
+
+                <div class="diff-showcase-box">
+                    <div class="diff-tabs-side" role="tablist">
+                        <button class="diff-tab-btn active" data-target="diff-pane-1" role="tab" aria-selected="true">
+                            <span class="tab-title">
+                                Active Operational Forecasters
+                                <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
+                            </span>
+                            <span class="tab-summary">Not retired academics—current operational meteorologists analyzing your case.</span>
+                        </button>
+
+                        <button class="diff-tab-btn" data-target="diff-pane-2" role="tab" aria-selected="false">
+                            <span class="tab-title">
+                                Microclimate & Street Precision
+                                <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
+                            </span>
+                            <span class="tab-summary">Ice on one side of a street, building sun angle, and pavement thermal lag.</span>
+                        </button>
+
+                        <button class="diff-tab-btn" data-target="diff-pane-3" role="tab" aria-selected="false">
+                            <span class="tab-title">
+                                Dedicated Courtroom Partner
+                                <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
+                            </span>
+                            <span class="tab-summary">We don't hand you a PDF and walk away; we prep cross-examination strategies.</span>
+                        </button>
+                    </div>
+
+                    <div class="diff-content-side">
+                        <!-- Pane 1 -->
+                        <div class="diff-pane active" id="diff-pane-1">
+                            <span class="badge badge-brand" style="width:fit-content;">Active Meteorological Forecasters</span>
+                            <h3 class="diff-pane-title">The Same Scientists Tracking Severe Weather Today Analyze Your Case</h3>
+                            <p>Most forensic services rely on retired witnesses who are no longer working actively with real-time radar algorithms, dual-polarization technology, and high-resolution atmospheric models. Our team consists of active Certified Consulting Meteorologists (CCMs) who bring immediate, sharp operational authority to your trial.</p>
+                            <ul class="diff-feature-list">
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>Modern Dual-Pol Radar Expertise:</strong> Accurately distinguish between hail cores, heavy rain, biological clutter, and freezing rain.</div>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>AMS Certified Credibility:</strong> Held to the highest ethical and scientific standards established by the American Meteorological Society.</div>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>Tested Under Direct & Cross-Examination:</strong> Veteran testimony that breaks down complex science into clear, persuasive points for jurors.</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pane 2 -->
+                        <div class="diff-pane" id="diff-pane-2">
+                            <span class="badge badge-brand" style="width:fit-content;">Hyper-Local Reconstructions</span>
+                            <h3 class="diff-pane-title">Identifying the Microclimate Nuances That Reverse Verdicts</h3>
+                            <p>Generic airport weather stations 15 miles away fail to reflect localized ground truth. We reconstruct what occurred at the exact curb, parking spot, or roof edge where the incident occurred.</p>
+                            <ul class="diff-feature-list">
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>Solar Angle & Building Shadows:</strong> Revealing whether a patch of black ice was protected from melting sunlight by surrounding structures.</div>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>Asphalt & Concrete Thermal Lag:</strong> Computing sub-surface pavement temperatures to prove freezing rain froze on contact before air sensors dropped.</div>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>Localized Wind Tunneling:</strong> Modeling how urban architecture amplified a 35 mph ambient breeze into a 65 mph structural failure gust.</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pane 3 -->
+                        <div class="diff-pane" id="diff-pane-3">
+                            <span class="badge badge-brand" style="width:fit-content;">Trial Preparation & Litigation Strategy</span>
+                            <h3 class="diff-pane-title">We Deliver the Ammunition Needed to Discredit Opposing Reports</h3>
+                            <p>Submitting a raw weather printout often invites devastating cross-examination if you don't understand the vulnerabilities of the data. OpWeather consults directly with your trial team to review opposing expert disclosures.</p>
+                            <ul class="diff-feature-list">
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>Deposition Question Formulation:</strong> Providing counsel with technical questions designed to expose omissions in opposing affidavits.</div>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>High-Definition Courtroom Demonstratives:</strong> Visual graphics, radar loops, and chronological exhibits that persuade jurors instantly.</div>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle-2"></i>
+                                    <div><strong>Sworn Affidavits & Rebuttal Reports:</strong> Fast-turnaround formal declarations to support or oppose Summary Judgment motions.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Interactive Value Proposition & Accordion Section
+             ========================================================================== -->
+        <section class="accordion-section" id="value-prop">
+            <div class="container accordion-grid">
+                <div class="accordion-sticky-info">
+                    <span class="section-tag">Proven Value Proposition</span>
+                    <h2>When Weather Is A Factor In Your Case, OpWeather Can Help You Win</h2>
+                    <p>OpWeather®, the world’s most recognized and trusted source in weather, leverages proven Superior Accuracy™ and centuries of combined expertise to deliver unrivaled credibility in courtrooms and arbitrations.</p>
                     
-                    <div class="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/10 min-w-[150px]">
-                        <p class="text-sm text-blue-200 mb-1 uppercase tracking-wider">Feels Like</p>
-                        <p id="feelsLike" class="text-4xl font-bold">--°C</p>
-                        <div class="mt-4 pt-4 border-t border-white/20">
-                            <p class="text-sm text-blue-200 mb-1">High / Low</p>
-                            <p id="tempRange" class="text-xl font-semibold">--° / --°</p>
+                    <div class="accordion-callout">
+                        <div class="callout-icon">
+                            <i data-lucide="scale"></i>
+                        </div>
+                        <div class="callout-text">
+                            <h4>Daubert & Frye Compliant</h4>
+                            <p>Every methodology used in our forensic reconstructions meets established peer-reviewed standards accepted across federal and state courts.</p>
+                        </div>
+                    </div>
+
+                    <a href="#consultation" class="btn btn-outline-brand" style="width:fit-content;">
+                        Request Case Evaluation Call
+                    </a>
+                </div>
+
+                <div class="accordion-wrapper">
+                    <!-- Item 1 -->
+                    <div class="accordion-item open">
+                        <button class="accordion-trigger" type="button" aria-expanded="true">
+                            <span class="accordion-trigger-title">
+                                <span class="accordion-icon-wrap"><i data-lucide="microscope"></i></span>
+                                Expert Meteorological Interpretation
+                            </span>
+                            <span class="accordion-chevron"><i data-lucide="chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-panel">
+                            <div class="accordion-content">
+                                OpWeather’s experienced forensic meteorologists draw upon the deepest archive of historical data, radar scans, satellite feeds, and surface mesonet networks. Rather than presenting raw unverified numbers, we analyze the exact atmospheric mechanisms at play, explaining what occurred, when it began, and how long it lasted.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span class="accordion-trigger-title">
+                                <span class="accordion-icon-wrap"><i data-lucide="award"></i></span>
+                                Instant Courtroom Brand Credibility
+                            </span>
+                            <span class="accordion-chevron"><i data-lucide="chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-panel">
+                            <div class="accordion-content">
+                                When OpWeather’s expert forensic meteorologists take the stand, jurors immediately recognize and trust the OpWeather name. Our meteorologists have testified in hundreds of trials and depositions, articulating complex atmospheric thermodynamics in clear, relatable terms that withstand tough cross-examination.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span class="accordion-trigger-title">
+                                <span class="accordion-icon-wrap"><i data-lucide="database"></i></span>
+                                Comprehensive Pinpoint Weather Data
+                            </span>
+                            <span class="accordion-chevron"><i data-lucide="chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-panel">
+                            <div class="accordion-content">
+                                Historical reconstructions tap into complete Level II & Level III NEXRAD Doppler radar, National Lightning Detection Network (NLDN) sensors, high-resolution GOES satellite infrared and visible bands, certified ASOS/AWOS aviation surface sensors, and localized road-weather mesonet systems.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span class="accordion-trigger-title">
+                                <span class="accordion-icon-wrap"><i data-lucide="presentation"></i></span>
+                                Compelling Courtroom Demonstratives
+                            </span>
+                            <span class="accordion-chevron"><i data-lucide="chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-panel">
+                            <div class="accordion-content">
+                                Juries remember visuals far better than spoken numbers. We provide courtroom-ready demonstrative exhibits: 3D Doppler radar loops, animated storm tracks, timeline accumulation charts, and satellite time-lapses that present an unshakeable narrative of the facts.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span class="accordion-trigger-title">
+                                <span class="accordion-icon-wrap"><i data-lucide="zap"></i></span>
+                                Rapid Turnaround (24–48 Hours)
+                            </span>
+                            <span class="accordion-chevron"><i data-lucide="chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-panel">
+                            <div class="accordion-content">
+                                Litigation deadlines wait for no one. Standard forensic reports are delivered in 24 to 48 hours. Expedited same-day emergency reviews are available for urgent preliminary injunction hearings, expert disclosure deadlines, or fast-moving insurance claim settlements.
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Weather Details Grid -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center hover:bg-white/20 transition-all duration-300 hover:transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-blue-500/30 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="droplets" class="w-6 h-6 text-blue-200"></i>
-                    </div>
-                    <p class="text-sm text-blue-200 mb-1">Humidity</p>
-                    <p id="humidity" class="text-2xl font-bold">--%</p>
+        <!-- ==========================================================================
+             Filterable Case Types Grid Section
+             ========================================================================== -->
+        <section class="cases-section" id="case-types">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Litigation & Claims Practice Areas</span>
+                    <h2 class="section-title">Case Types OpWeather Can Help You Win</h2>
+                    <p class="section-desc">From slip-and-fall freeze/thaw disputes to catastrophic hail and criminal alibi verifications, our forensic analyses provide definitive clarity.</p>
                 </div>
-                
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center hover:bg-white/20 transition-all duration-300 hover:transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-blue-500/30 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="wind" class="w-6 h-6 text-blue-200"></i>
-                    </div>
-                    <p class="text-sm text-blue-200 mb-1">Wind Speed</p>
-                    <p id="windSpeed" class="text-2xl font-bold">-- km/h</p>
+
+                <!-- Filter Controls -->
+                <div class="case-filter-tabs">
+                    <button class="filter-pill active" data-filter="all">All Case Types</button>
+                    <button class="filter-pill" data-filter="injury">Personal Injury</button>
+                    <button class="filter-pill" data-filter="property">Property & Insurance</button>
+                    <button class="filter-pill" data-filter="legal">Legal & Criminal</button>
                 </div>
-                
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center hover:bg-white/20 transition-all duration-300 hover:transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-blue-500/30 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="gauge" class="w-6 h-6 text-blue-200"></i>
+
+                <!-- Cards Grid -->
+                <div class="cases-grid" id="casesGrid">
+                    <!-- Card 1 -->
+                    <div class="case-card" data-category="injury">
+                        <div>
+                            <div class="case-card-header">
+                                <div class="case-icon-box">
+                                    <i data-lucide="footprints"></i>
+                                </div>
+                                <span class="badge badge-brand">Slip & Fall</span>
+                            </div>
+                            <h3>Slip, Trip and Fall</h3>
+                            <p>Verifies exact surface temperatures, timing of freezing drizzle, ongoing storm rule exceptions, black ice formation, and pre-existing snow pack melt/refreeze cycles.</p>
+                        </div>
+                        <div class="case-card-footer">
+                            <span style="font-size:0.8rem;color:var(--color-text-muted);">Common in Premises Liability</span>
+                            <button class="case-trigger-link" onclick="openCaseModal('slip-fall')">
+                                View Case Analysis <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                            </button>
+                        </div>
                     </div>
-                    <p class="text-sm text-blue-200 mb-1">Pressure</p>
-                    <p id="pressure" class="text-2xl font-bold">-- hPa</p>
+
+                    <!-- Card 2 -->
+                    <div class="case-card" data-category="property">
+                        <div>
+                            <div class="case-card-header">
+                                <div class="case-icon-box">
+                                    <i data-lucide="home"></i>
+                                </div>
+                                <span class="badge badge-brand">Property Claims</span>
+                            </div>
+                            <h3>Roof & Property Damage</h3>
+                            <p>Pinpoints hail swath diameter, terminal impact energy, wind gust vectors vs installation failure, tornado touchdown paths, and structural collapse causation.</p>
+                        </div>
+                        <div class="case-card-footer">
+                            <span style="font-size:0.8rem;color:var(--color-text-muted);">Commercial & Residential</span>
+                            <button class="case-trigger-link" onclick="openCaseModal('property-damage')">
+                                View Case Analysis <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="case-card" data-category="property">
+                        <div>
+                            <div class="case-card-header">
+                                <div class="case-icon-box">
+                                    <i data-lucide="file-check"></i>
+                                </div>
+                                <span class="badge badge-brand">Coverage Disputes</span>
+                            </div>
+                            <h3>Claims & Date of Loss Disputes</h3>
+                            <p>Provides objective, unassailable weather verification to validate or disprove alleged date-of-loss claims, identifying whether damage preceded policy inception.</p>
+                        </div>
+                        <div class="case-card-footer">
+                            <span style="font-size:0.8rem;color:var(--color-text-muted);">Carrier Defense & Subrogation</span>
+                            <button class="case-trigger-link" onclick="openCaseModal('claims-disputes')">
+                                View Case Analysis <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="case-card" data-category="injury">
+                        <div>
+                            <div class="case-card-header">
+                                <div class="case-icon-box">
+                                    <i data-lucide="car"></i>
+                                </div>
+                                <span class="badge badge-brand">Auto Collisions</span>
+                            </div>
+                            <h3>Motor Vehicle Accidents</h3>
+                            <p>Evaluates roadway hydroplaning water-depth thresholds, sudden blinding sun glare angles, visibility-reducing fog banks, and crosswind tipping forces.</p>
+                        </div>
+                        <div class="case-card-footer">
+                            <span style="font-size:0.8rem;color:var(--color-text-muted);">Trucking & Highway Tort</span>
+                            <button class="case-trigger-link" onclick="openCaseModal('auto-accidents')">
+                                View Case Analysis <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="case-card" data-category="legal">
+                        <div>
+                            <div class="case-card-header">
+                                <div class="case-icon-box">
+                                    <i data-lucide="gavel"></i>
+                                </div>
+                                <span class="badge badge-brand">Criminal Law</span>
+                            </div>
+                            <h3>Criminal Investigations & Alibis</h3>
+                            <p>Reconstructs environmental conditions to verify or impeach eyewitness visibility claims, ambient astronomical twilight illumination, and micro-rain timeline alibis.</p>
+                        </div>
+                        <div class="case-card-footer">
+                            <span style="font-size:0.8rem;color:var(--color-text-muted);">Prosecution & Defense</span>
+                            <button class="case-trigger-link" onclick="openCaseModal('criminal-cases')">
+                                View Case Analysis <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="case-card" data-category="legal">
+                        <div>
+                            <div class="case-card-header">
+                                <div class="case-icon-box">
+                                    <i data-lucide="alert-triangle"></i>
+                                </div>
+                                <span class="badge badge-brand">Severe Perils</span>
+                            </div>
+                            <h3>Wrongful Death & Catastrophes</h3>
+                            <p>Determines precise flash flood inundation arrival rates, lightning strike coordinates, outdoor event safety warning response times, and weather causation liability.</p>
+                        </div>
+                        <div class="case-card-footer">
+                            <span style="font-size:0.8rem;color:var(--color-text-muted);">Complex Tort & Mass Casualty</span>
+                            <button class="case-trigger-link" onclick="openCaseModal('wrongful-death')">
+                                View Case Analysis <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center hover:bg-white/20 transition-all duration-300 hover:transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-blue-500/30 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="eye" class="w-6 h-6 text-blue-200"></i>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Live Geospatial Weather & Radar Map (Google Maps Weather Experience)
+             ========================================================================== -->
+        <section class="weather-map-section" id="weather-map">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Real-Time Geospatial Intelligence</span>
+                    <h2 class="section-title">Live Weather & Radar Map (Google Maps Weather Integration)</h2>
+                    <p class="section-desc">Track live storm trajectories, Doppler precipitation reflectivity, cloud cover, and street-level microclimate conditions with interactive layers inspired by Google Maps Weather.</p>
+                </div>
+
+                <!-- Quick Location Presets Bar -->
+                <div class="map-presets-bar">
+                    <button type="button" class="map-preset-pill active" onclick="flyMapTo('Dallas, TX', 32.7767, -96.7970)">
+                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> Dallas, TX
+                    </button>
+                    <button type="button" class="map-preset-pill" onclick="flyMapTo('New York, NY', 40.7128, -74.0060)">
+                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> New York, NY
+                    </button>
+                    <button type="button" class="map-preset-pill" onclick="flyMapTo('Chicago, IL', 41.8781, -87.6298)">
+                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> Chicago, IL
+                    </button>
+                    <button type="button" class="map-preset-pill" onclick="flyMapTo('Miami, FL', 25.7617, -80.1918)">
+                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> Miami, FL
+                    </button>
+                    <button type="button" class="map-preset-pill" onclick="flyMapTo('Los Angeles, CA', 34.0522, -118.2437)">
+                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> Los Angeles, CA
+                    </button>
+                    <button type="button" class="map-preset-pill" onclick="flyMapTo('Denver, CO', 39.7392, -104.9903)">
+                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> Denver, CO
+                    </button>
+                    <button type="button" class="map-preset-pill" onclick="flyMapTo('London, UK', 51.5074, -0.1278)">
+                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> London, UK
+                    </button>
+                </div>
+
+                <!-- Map Frame -->
+                <div class="map-wrapper">
+                    <!-- Leaflet Map Container -->
+                    <div id="weatherMap"></div>
+
+                    <!-- Floating Google Maps Style Weather Card -->
+                    <div class="map-google-weather-card" id="mapWeatherCard">
+                        <div class="map-card-header">
+                            <div class="map-card-location">
+                                <i data-lucide="map-pin" style="width:18px;height:18px;color:#f05514;"></i>
+                                <h4 id="mapCardLocationName">Dallas, Texas</h4>
+                            </div>
+                            <span class="badge badge-brand" id="mapCardStatusBadge">Live NEXRAD</span>
+                        </div>
+
+                        <div class="map-card-main-weather">
+                            <div class="map-card-temp-wrap">
+                                <span class="map-card-temp" id="mapCardTemp">74°</span>
+                                <div>
+                                    <div class="map-card-condition-desc" id="mapCardCondition">Scattered Storms</div>
+                                    <div class="map-card-feels" id="mapCardHighLow">High: 78° • Low: 62°</div>
+                                </div>
+                            </div>
+                            <div id="mapCardWeatherIcon">
+                                <i data-lucide="cloud-lightning" style="width:40px;height:40px;color:#fbbf24;"></i>
+                            </div>
+                        </div>
+
+                        <div class="map-card-metrics-row">
+                            <div class="map-metric-box">
+                                <span class="metric-title">Wind</span>
+                                <span class="metric-num" id="mapCardWind">18 mph S</span>
+                            </div>
+                            <div class="map-metric-box">
+                                <span class="metric-title">Humidity</span>
+                                <span class="metric-num" id="mapCardHumidity">72%</span>
+                            </div>
+                            <div class="map-metric-box">
+                                <span class="metric-title">Air Quality</span>
+                                <span class="metric-num" style="color:#34d399;" id="mapCardAQI">AQI 32 (Good)</span>
+                            </div>
+                        </div>
+
+                        <!-- 12-Hour Hourly Strip -->
+                        <div>
+                            <span style="font-size:0.72rem;text-transform:uppercase;color:var(--color-text-muted);display:block;margin-bottom:6px;font-weight:700;">Hourly Micro-Forecast</span>
+                            <div class="map-hourly-strip" id="mapHourlyStrip">
+                                <!-- Injected dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Card Action Buttons -->
+                        <div class="map-card-actions">
+                            <a href="https://www.google.com/maps/search/weather+at+Dallas+TX" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="mapGoogleMapsLink" style="flex:1;">
+                                <i data-lucide="external-link" style="width:14px;height:14px;"></i> Google Maps Weather
+                            </a>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="sendLocationToSimulator()" style="flex:1;">
+                                <i data-lucide="file-text" style="width:14px;height:14px;"></i> Use in Simulator
+                            </button>
+                        </div>
                     </div>
-                    <p class="text-sm text-blue-200 mb-1">Visibility</p>
-                    <p id="visibility" class="text-2xl font-bold">-- km</p>
+
+                    <!-- Floating Layer Controls -->
+                    <div class="map-layer-controls">
+                        <button type="button" class="map-layer-btn active" id="layerRadarBtn" onclick="toggleMapLayer('radar')">
+                            <i data-lucide="cloud-rain" style="width:14px;height:14px;"></i> Precipitation Radar
+                        </button>
+                        <button type="button" class="map-layer-btn" id="layerTempBtn" onclick="toggleMapLayer('temp')">
+                            <i data-lucide="thermometer" style="width:14px;height:14px;"></i> Temperature
+                        </button>
+                        <button type="button" class="map-layer-btn" id="layerWindBtn" onclick="toggleMapLayer('wind')">
+                            <i data-lucide="wind" style="width:14px;height:14px;"></i> Wind Velocity
+                        </button>
+                        <button type="button" class="map-layer-btn" id="layerAlertsBtn" onclick="toggleMapLayer('alerts')">
+                            <i data-lucide="alert-octagon" style="width:14px;height:14px;"></i> Severe Alerts
+                        </button>
+                    </div>
+
+                    <!-- Radar Animation Playback Bar -->
+                    <div class="map-playback-bar">
+                        <button type="button" class="map-play-btn" id="radarPlayBtn" onclick="toggleRadarPlayback()" aria-label="Play or Pause Radar Loop">
+                            <i data-lucide="play" id="radarPlayIcon" style="width:18px;height:18px;"></i>
+                        </button>
+                        <div class="map-timeline-wrap">
+                            <div class="map-timeline-header">
+                                <span id="radarTimeLabel">Past: -20 min</span>
+                                <span style="color:#f05514;font-weight:700;">Live Doppler Loop</span>
+                            </div>
+                            <input type="range" min="0" max="10" value="7" class="map-scrubber-slider" id="radarScrubber" oninput="onScrubberChange(this.value)">
+                        </div>
+                        <div class="map-radar-legend">
+                            <span>Rain/Hail:</span>
+                            <div class="legend-scale-bar"></div>
+                            <span>Severe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Interactive Feature: Live Forensic Report Simulator & Estimator
+             ========================================================================== -->
+        <section class="simulator-section" id="simulator">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Interactive Legal-Tech Demo</span>
+                    <h2 class="section-title">Forensic Reconstruction Generator & Preview</h2>
+                    <p class="section-desc">Test our forensic reconstruction engine right now. Select an incident date, location, and primary weather factor to generate a certified sample report preview.</p>
+                </div>
+
+                <div class="sim-container">
+                    <div class="sim-header">
+                        <div>
+                            <h3 style="font-size:1.45rem;margin-bottom:4px;">Incident Investigation Parameters</h3>
+                            <p style="font-size:0.92rem;margin:0;">Configure incident variables below to synthesize certified atmospheric data.</p>
+                        </div>
+                        <span class="badge badge-green"><i data-lucide="check"></i> System Calibrated for Rule 702 Admissibility</span>
+                    </div>
+
+                    <form id="simForm" class="sim-controls-grid" onsubmit="generateForensicReport(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="simDate">Incident Date</label>
+                            <input type="date" id="simDate" class="form-input" value="2025-01-14" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="simLocation">Location / Zip Code</label>
+                            <input type="text" id="simLocation" class="form-input" placeholder="e.g., Dallas, TX (75201)" value="Dallas, TX (75201)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="simPeril">Primary Weather Peril</label>
+                            <select id="simPeril" class="form-select">
+                                <option value="hail">Hailstorm & Convective Wind (Property Claim)</option>
+                                <option value="ice">Freezing Drizzle & Black Ice (Slip & Fall)</option>
+                                <option value="wind">Straight-Line Microburst (>60mph Structural Damage)</option>
+                                <option value="lightning">Cloud-to-Ground Lightning Stroke (Electronics/Fire)</option>
+                                <option value="flood">Flash Flooding & High-Rate Inundation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="simRole">Legal Representation</label>
+                            <select id="simRole" class="form-select">
+                                <option value="Defense Counsel">Defense Counsel</option>
+                                <option value="Plaintiff Counsel">Plaintiff Counsel</option>
+                                <option value="Insurance Carrier">Insurance Carrier / SIU</option>
+                                <option value="Independent Adjuster">Independent Adjuster</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="height:48px;">
+                            <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+                            Generate Report
+                        </button>
+                    </form>
+
+                    <!-- The Rendered Certified Report Card -->
+                    <div id="reportViewer" class="report-viewer-card active">
+                        <!-- Official Header -->
+                        <div class="report-official-header">
+                            <div class="report-corp-brand">
+                                <div class="logo-icon" style="width:36px;height:36px;border-radius:8px;">
+                                    <i data-lucide="sun-medium" style="width:20px;height:20px;"></i>
+                                </div>
+                                <div>
+                                    <h3>OpWeather For Business™ Forensic Division</h3>
+                                    <p>Official Meteorological Reconstruction & Certified Expert Report</p>
+                                </div>
+                            </div>
+                            <div class="report-stamp-seal">
+                                <div>CERTIFIED LEGAL COPY</div>
+                                <div style="font-size:0.65rem;color:#64748b;font-weight:600;">AMS CCM #742 • VALIDATED</div>
+                            </div>
+                        </div>
+
+                        <!-- Metadata Table -->
+                        <div class="report-metadata-table">
+                            <div class="meta-col">
+                                <span class="title">Incident Reference</span>
+                                <span class="content" id="reportRef">AW-2025-9481-TX</span>
+                            </div>
+                            <div class="meta-col">
+                                <span class="title">Target Incident Date</span>
+                                <span class="content" id="reportDate">January 14, 2025</span>
+                            </div>
+                            <div class="meta-col">
+                                <span class="title">Reconstruction Site</span>
+                                <span class="content" id="reportLocation">Dallas, TX (75201)</span>
+                            </div>
+                            <div class="meta-col">
+                                <span class="title">Certified Peril</span>
+                                <span class="content" id="reportPeril">Severe Hail & Wind</span>
+                            </div>
+                        </div>
+
+                        <!-- Visuals: Dual Doppler Radar & Time Series Chart -->
+                        <div class="report-visuals-row">
+                            <div class="report-radar-frame">
+                                <div class="frame-title">
+                                    <span>NEXRAD Dual-Pol Radar Mesh (KFWS Radar)</span>
+                                    <span class="badge badge-brand" style="font-size:0.7rem;">Level II Base Reflectivity</span>
+                                </div>
+                                <canvas id="reportRadarCanvas" class="report-canvas"></canvas>
+                            </div>
+                            <div class="report-chart-frame">
+                                <div class="frame-title">
+                                    <span>Chronological Weather Parameter History</span>
+                                    <span class="badge badge-blue" style="font-size:0.7rem;">Sub-Hourly Resolution</span>
+                                </div>
+                                <canvas id="reportChartCanvas" class="report-canvas"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Findings Summary -->
+                        <div class="report-findings-box">
+                            <h4 id="findingsHeading">Meteorologist Summary of Findings: Severe Hail & Microburst Activity</h4>
+                            <p id="findingsBody">
+                                A comprehensive meteorological reconstruction of conditions at Dallas, TX (75201) between 16:30 and 17:45 CST confirms a severe convective supercell cell traversed the incident coordinates. High-resolution KFWS NEXRAD radar reflectivity reached 63.5 dBZ with Maximum Estimated Size of Hail (MESH) calculating stones between 1.75 and 2.0 inches in diameter. Surface anemometers at nearby ASOS (KDAL) recorded a peak outflow gust of 62 mph at 17:12 CST, fully consistent with structural roof membrane puncture and shingle displacement.
+                            </p>
+                        </div>
+
+                        <!-- Official Signature & Seal Block -->
+                        <div class="report-signature-row">
+                            <div class="signature-block">
+                                <div class="signature-line">Steven R. Wistar, CCM</div>
+                                <div class="signee-name">Steven R. Wistar, Senior Certified Consulting Meteorologist</div>
+                                <div class="signee-title">American Meteorological Society (CCM #742) • OpWeather Inc.</div>
+                            </div>
+                            <div class="report-actions-bar">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="printReport()">
+                                    <i data-lucide="printer" style="width:16px;height:16px;"></i> Print / Save PDF
+                                </button>
+                                <a href="#consultation" class="btn btn-primary btn-sm">
+                                    <i data-lucide="check" style="width:16px;height:16px;"></i> Order Official Certified Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Technical Specifications & Comparison Table
+             ========================================================================== -->
+        <section class="specs-section" id="specs">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Scientific & Legal Standards</span>
+                    <h2 class="section-title">Forensic Services Technical Specifications</h2>
+                    <p class="section-desc">Certified reports meet rigorous scientific standards, delivering court-tested data across all critical atmospheric parameters.</p>
+                </div>
+
+                <div class="specs-card">
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Specification Category</th>
+                                <th>OpWeather for Business Forensic Capability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Geographic Coverage</td>
+                                <td>Global coverage with micro-resolution site-specific analysis across all 50 U.S. states, territories, and international jurisdictions.</td>
+                            </tr>
+                            <tr>
+                                <td>Certified Parameters</td>
+                                <td>
+                                    <div class="specs-tags-group">
+                                        <span class="spec-tag">Hail Diameter (MESH)</span>
+                                        <span class="spec-tag">Peak Wind Gusts</span>
+                                        <span class="spec-tag">Rainfall Intensity</span>
+                                        <span class="spec-tag">Sub-Surface Temperature</span>
+                                        <span class="spec-tag">Cloud-to-Ground Lightning</span>
+                                        <span class="spec-tag">Snow Accumulation / SWE</span>
+                                        <span class="spec-tag">Black Ice / Roadway State</span>
+                                        <span class="spec-tag">Astronomical Twilight</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Historical Data Window</td>
+                                <td>Continuous archive dating from 1940 to present day, synthesized from NWS, NOAA, FAA, DOD, and proprietary OpWeather networks.</td>
+                            </tr>
+                            <tr>
+                                <td>Standard Delivery Turnaround</td>
+                                <td>24 to 48 hours for certified standard reports. Same-day expedited rush options available for emergent trial deadlines.</td>
+                            </tr>
+                            <tr>
+                                <td>Legal Admissibility</td>
+                                <td>Certified admissible in all Federal and State jurisdictions. Complies with Federal Rules of Evidence Rule 702, Daubert, and Frye tests.</td>
+                            </tr>
+                            <tr>
+                                <td>Deliverable Formats</td>
+                                <td>
+                                    <div class="specs-tags-group">
+                                        <span class="spec-tag">Certified PDF Forensic Report</span>
+                                        <span class="spec-tag">Notarized Sworn Affidavits</span>
+                                        <span class="spec-tag">GIS ESRI Shapefiles</span>
+                                        <span class="spec-tag">Courtroom 3D Demonstratives</span>
+                                        <span class="spec-tag">Raw CSV Time Series</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Expert Witness Support</td>
+                                <td>AMS Certified Consulting Meteorologists (CCM) available for deposition preparation, trial testimony, and cross-examination support.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="specs-footer-cta">
+                        <div>
+                            <h4 style="margin-bottom:4px;font-size:1.1rem;">Need an In-Depth Forensic Sample?</h4>
+                            <p style="margin:0;font-size:0.9rem;">Review a real-world certified forensic report used in multi-million dollar litigation.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openSampleReportModal()">
+                            <i data-lucide="file-text" style="width:16px;height:16px;"></i>
+                            Download Sample Forensic Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Testimonials Carousel Section
+             ========================================================================== -->
+        <section class="testimonials-section" id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Trial Attorney & Client Endorsements</span>
+                    <h2 class="section-title">Testimonials from Valued OpWeather Clients</h2>
+                    <p class="section-desc">Every forensic report replaces speculation with definitive scientific fact—reducing litigation expense and trial exposure.</p>
+                </div>
+
+                <div class="testimonials-carousel-wrap">
+                    <div class="testimonial-card" id="testimonialCard">
+                        <div class="quote-icon">
+                            <i data-lucide="quote" style="width:44px;height:44px;"></i>
+                        </div>
+                        <p class="testimonial-text" id="testimonialText">
+                            "I have been most pleased with the services of OpWeather generally and with Steve (Wistar) specifically. A seasoned claims representative was present in court to witness Steve’s direct examination and said later that he was the best trial expert he has ever seen. When I next need a weather expert witness, OpWeather will be the first to get the call."
+                        </p>
+                        <div class="testimonial-author">
+                            <span class="author-name" id="testimonialAuthor">— Trial Attorney</span>
+                            <span class="author-role" id="testimonialLocation">Grand Rapids, MI</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-controls">
+                        <button class="carousel-nav-btn" onclick="prevTestimonial()" aria-label="Previous Testimonial">
+                            <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
+                        </button>
+                        <div class="carousel-dots-group" id="carouselDots">
+                            <button class="carousel-dot active" onclick="setTestimonial(0)" aria-label="Testimonial 1"></button>
+                            <button class="carousel-dot" onclick="setTestimonial(1)" aria-label="Testimonial 2"></button>
+                            <button class="carousel-dot" onclick="setTestimonial(2)" aria-label="Testimonial 3"></button>
+                        </div>
+                        <button class="carousel-nav-btn" onclick="nextTestimonial()" aria-label="Next Testimonial">
+                            <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             Consultation Request & Intake Form Section
+             ========================================================================== -->
+        <section class="consultation-section" id="consultation">
+            <div class="container">
+                <div class="consultation-card">
+                    <!-- Form Side -->
+                    <div class="form-side">
+                        <span class="badge badge-brand" style="margin-bottom:12px;">Case Intake & Rapid Response</span>
+                        <h3>Talk to a Forensic Meteorologist</h3>
+                        <p>Submit your case parameters below. A Certified Consulting Meteorologist (CCM) will review your files and contact you within 2 business hours.</p>
+
+                        <form id="consultationForm" onsubmit="handleConsultationSubmit(event)">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="cName">Your Name *</label>
+                                    <input type="text" id="cName" class="form-input" placeholder="e.g., Katherine Miller, Esq." required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="cEmail">Work Email *</label>
+                                    <input type="email" id="cEmail" class="form-input" placeholder="name@firm.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="cFirm">Law Firm / Insurance Carrier *</label>
+                                    <input type="text" id="cFirm" class="form-input" placeholder="e.g., Miller & Vance LLP" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="cPhone">Direct Phone *</label>
+                                    <input type="tel" id="cPhone" class="form-input" placeholder="(555) 000-0000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="cCaseRef">Case / Claim Reference #</label>
+                                    <input type="text" id="cCaseRef" class="form-input" placeholder="e.g., CV-2025-8849">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="cPerilType">Primary Weather Event *</label>
+                                    <select id="cPerilType" class="form-select" required>
+                                        <option value="">Select Primary Peril</option>
+                                        <option value="Hail & Wind">Hail & Severe Wind</option>
+                                        <option value="Ice & Freeze/Thaw">Ice / Snow / Freeze-Thaw (Slip & Fall)</option>
+                                        <option value="Lightning">Lightning Stroke (Fire / Equipment)</option>
+                                        <option value="Flood">Rainfall / Flash Flood</option>
+                                        <option value="Vehicle Accident">Highway Visibility / Hydroplaning</option>
+                                        <option value="Other">Other Meteorological Investigation</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:20px;">
+                                <label class="form-label" for="cLocationDate">Incident Location & Date(s) *</label>
+                                <input type="text" id="cLocationDate" class="form-input" placeholder="Address, City, State, ZIP & approximate time" required>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:20px;">
+                                <label class="form-label">Supporting Evidence / Police Report / Photos (Optional)</label>
+                                <div class="file-dropzone" id="fileDropzone" onclick="simulateFileUpload()">
+                                    <i data-lucide="upload-cloud" style="width:28px;height:28px;"></i>
+                                    <span id="fileDropText">Click or drag police report, scene photos, or pleadings here</span>
+                                    <span style="font-size:0.75rem;color:var(--color-text-muted);margin-top:4px;">Supported: PDF, JPG, PNG up to 50MB</span>
+                                </div>
+                            </div>
+
+                            <label class="form-checkbox-label">
+                                <input type="checkbox" id="cExpertTestimony">
+                                <span>I may also require expert witness courtroom or deposition testimony</span>
+                            </label>
+
+                            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                                <i data-lucide="send" style="width:18px;height:18px;"></i>
+                                Submit Case for Rapid Evaluation
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Info Side -->
+                    <div class="info-side">
+                        <div>
+                            <h4>Why Litigators Trust OpWeather</h4>
+                            <ul class="contact-perks-list">
+                                <li class="contact-perk">
+                                    <div class="perk-icon"><i data-lucide="shield-check"></i></div>
+                                    <div class="perk-text">
+                                        <h5>Strict Daubert Scrutiny</h5>
+                                        <p>Every analysis is methodically constructed to withstand challenging admissibility motions.</p>
+                                    </div>
+                                </li>
+                                <li class="contact-perk">
+                                    <div class="perk-icon"><i data-lucide="clock"></i></div>
+                                    <div class="perk-text">
+                                        <h5>Fast 2-Hour Response</h5>
+                                        <p>Our dedicated litigation intake group contacts you promptly to clarify discovery schedules.</p>
+                                    </div>
+                                </li>
+                                <li class="contact-perk">
+                                    <div class="perk-icon"><i data-lucide="users"></i></div>
+                                    <div class="perk-text">
+                                        <h5>Veteran Court Witnesses</h5>
+                                        <p>Experienced in high-stakes civil and criminal litigation across state and federal venues.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="direct-hotline-box">
+                            <span class="hotline-label">Urgent Deadline / Trial Emergency</span>
+                            <div class="hotline-number">1-800-566-1211</div>
+                            <p style="font-size:0.8rem;color:var(--color-text-muted);margin:4px 0 0;">Dedicated line for counsel and risk directors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         Site Footer
+         ========================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top-grid">
+                <!-- Brand Info -->
+                <div class="footer-brand-col">
+                    <a href="#" class="brand-logo-wrap">
+                        <div class="logo-icon">
+                            <i data-lucide="sun-medium" style="width:24px;height:24px;"></i>
+                        </div>
+                        <div class="logo-text-group">
+                            <div class="logo-title">OpWeather <span>Forensics</span></div>
+                            <div class="logo-sub">Legal & Enterprise Solutions</div>
+                        </div>
+                    </a>
+                    <p>OpWeather for Business provides certified forensic meteorology, historical weather reconstructions, and expert witness testimony to organizations managing legal risk worldwide.</p>
+                    <div style="font-size:0.82rem;color:var(--color-text-muted);">
+                        Headquarters: 385 Science Park Road, State College, PA 16803
+                    </div>
+                </div>
+
+                <!-- Column 1: Solutions by Industry -->
+                <div class="footer-col">
+                    <h4>By Industry</h4>
+                    <ul class="footer-links">
+                        <li><a href="#case-types">Legal Counsel & Litigators</a></li>
+                        <li><a href="#case-types">Property & Casualty Insurance</a></li>
+                        <li><a href="#case-types">Municipalities & Transit</a></li>
+                        <li><a href="#case-types">Commercial Construction</a></li>
+                        <li><a href="#case-types">Manufacturing & Logistics</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Legal Practice Areas -->
+                <div class="footer-col">
+                    <h4>Forensic Solutions</h4>
+                    <ul class="footer-links">
+                        <li><a href="#case-types">Slip and Fall Investigations</a></li>
+                        <li><a href="#case-types">Roof Hail & Wind Damage</a></li>
+                        <li><a href="#case-types">Date of Loss Claims Verification</a></li>
+                        <li><a href="#case-types">Auto Collision Hydroplaning</a></li>
+                        <li><a href="#case-types">Lightning Strike Validation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Standards & Fast Links -->
+                <div class="footer-col">
+                    <h4>Scientific Standards</h4>
+                    <ul class="footer-links">
+                        <li><a href="#specs">AMS CCM Certification</a></li>
+                        <li><a href="#specs">Daubert / Frye Standard</a></li>
+                        <li><a href="#simulator">Report Generator Simulator</a></li>
+                        <li><a href="#consultation">Request Certified Report</a></li>
+                        <li><a href="#consultation">CCM Expert Testimony</a></li>
+                    </ul>
                 </div>
             </div>
 
-            <!-- 5-Day Forecast -->
-            <h3 class="text-2xl font-bold mb-6 flex items-center gap-3 px-2">
-                <i data-lucide="calendar-days" class="w-7 h-7 text-blue-200"></i>
-                5-Day Forecast
-            </h3>
-            <div id="forecastGrid" class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <!-- Forecast cards will be dynamically inserted here -->
+            <div class="footer-bottom-bar">
+                <div>© 2026 OpWeather, Inc. All Rights Reserved. OpWeather and the Sun design are registered trademarks.</div>
+                <nav class="footer-legal-links" aria-label="Legal Disclaimers">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Use</a>
+                    <span>|</span>
+                    <a href="#">Court Admissibility Statement</a>
+                    <span>|</span>
+                    <a href="#">Cookie Preferences</a>
+                </nav>
             </div>
         </div>
-        
-        
-    </div>
+    </footer>
 
+    <!-- ==========================================================================
+         Modals & Interactive Dialogs
+         ========================================================================== -->
+
+    <!-- Case Study Detail Modal -->
+    <dialog id="caseDetailModal">
+        <div class="modal-header">
+            <h3 id="modalCaseTitle">Case Investigation Detail</h3>
+            <button class="modal-close-btn" onclick="closeModal('caseDetailModal')" aria-label="Close modal">
+                <i data-lucide="x" style="width:20px;height:20px;"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modalCaseBody">
+            <!-- Dynamic Content Injected by JS -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary btn-sm" onclick="closeModal('caseDetailModal')">Close</button>
+            <a href="#consultation" class="btn btn-primary btn-sm" onclick="closeModal('caseDetailModal')">Request Similar Case Review</a>
+        </div>
+    </dialog>
+
+    <!-- Global Search Lightbox -->
+    <dialog id="searchModal">
+        <div class="modal-header">
+            <h3>Search Forensic Capabilities</h3>
+            <button class="modal-close-btn" onclick="closeModal('searchModal')" aria-label="Close search">
+                <i data-lucide="x" style="width:20px;height:20px;"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="search-input-wrap">
+                <i data-lucide="search" style="width:20px;height:20px;color:var(--color-text-muted);"></i>
+                <input type="text" id="globalSearchInput" placeholder="Search case types, perils, legal standards (e.g. hail, black ice, Daubert)..." autocomplete="off" oninput="handleGlobalSearch(event)">
+            </div>
+            <div class="search-results-list" id="searchResultsContainer">
+                <div class="search-result-item" onclick="selectSearchResult('#case-types')">
+                    <h5>Slip and Fall Reconstructions</h5>
+                    <p>Sub-surface pavement temperatures, black ice, melt-refreeze analysis.</p>
+                </div>
+                <div class="search-result-item" onclick="selectSearchResult('#case-types')">
+                    <h5>Hail Damage & Wind Verification</h5>
+                    <p>Maximum Estimated Size of Hail (MESH), microburst gust tracking.</p>
+                </div>
+                <div class="search-result-item" onclick="selectSearchResult('#specs')">
+                    <h5>Daubert & Frye Admissibility</h5>
+                    <p>Federal Rules of Evidence 702 scientific methodology compliance.</p>
+                </div>
+                <div class="search-result-item" onclick="selectSearchResult('#simulator')">
+                    <h5>Interactive Report Generator</h5>
+                    <p>Generate on-screen certified report previews with dual-pol radar.</p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Sample Report Preview Modal -->
+    <dialog id="sampleReportModal">
+        <div class="modal-header">
+            <h3>Sample Certified Forensic Weather Report</h3>
+            <button class="modal-close-btn" onclick="closeModal('sampleReportModal')" aria-label="Close modal">
+                <i data-lucide="x" style="width:20px;height:20px;"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div style="background:#090e17;padding:24px;border-radius:var(--radius-md);border:1px solid var(--color-border-subtle);margin-bottom:20px;">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                    <i data-lucide="file-check-2" style="width:28px;height:28px;color:#f05514;"></i>
+                    <div>
+                        <h4 style="margin:0;font-size:1.15rem;">Official OpWeather Forensic Sample (PDF Preview)</h4>
+                        <p style="margin:0;font-size:0.85rem;color:var(--color-text-muted);">Matter: Commercial Logistics Facility Roof Failure | Dallas County District Court</p>
+                    </div>
+                </div>
+                <p style="font-size:0.92rem;line-height:1.6;color:var(--color-text-secondary);">
+                    This certified sample demonstrative incorporates Level II NEXRAD dual-polarization cross-correlation coefficients, NLDN lightning strike vectors within 0.5 miles, and calibrated 1-minute ASOS gust time-series verified by an AMS Certified Consulting Meteorologist.
+                </p>
+            </div>
+            <div style="display:flex;gap:12px;justify-content:center;">
+                <button class="btn btn-primary" onclick="printReport(); closeModal('sampleReportModal');">
+                    <i data-lucide="printer" style="width:16px;height:16px;"></i> Print Sample PDF
+                </button>
+                <a href="#consultation" class="btn btn-secondary" onclick="closeModal('sampleReportModal');">
+                    <i data-lucide="message-square" style="width:16px;height:16px;"></i> Request Case-Specific Report
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Submission Confirmation Dialog -->
+    <dialog id="confirmModal">
+        <div class="modal-header">
+            <h3 style="display:flex;align-items:center;gap:10px;color:#34d399;">
+                <i data-lucide="check-circle" style="width:24px;height:24px;"></i>
+                Consultation Request Received
+            </h3>
+            <button class="modal-close-btn" onclick="closeModal('confirmModal')" aria-label="Close modal">
+                <i data-lucide="x" style="width:20px;height:20px;"></i>
+            </button>
+        </div>
+        <div class="modal-body" style="text-align:center;padding:36px 30px;">
+            <div style="width:64px;height:64px;border-radius:50%;background:rgba(16,185,129,0.15);color:#10b981;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+                <i data-lucide="shield-check" style="width:36px;height:36px;"></i>
+            </div>
+            <h4 style="font-size:1.35rem;margin-bottom:10px;">Your Case Has Been Assigned to a CCM</h4>
+            <p style="color:var(--color-text-secondary);max-width:500px;margin:0 auto 20px;line-height:1.6;">
+                Thank you for contacting the OpWeather Forensic Division. An AMS Certified Consulting Meteorologist has been notified and will review the atmospheric records for your incident coordinates.
+            </p>
+            <div style="background:#090e17;border:1px solid var(--color-border-subtle);border-radius:var(--radius-sm);padding:14px;max-width:420px;margin:0 auto;font-size:0.85rem;color:var(--color-text-muted);">
+                Expected Response Window: <strong>Within 2 Business Hours</strong><br>
+                For immediate trial emergencies, call: <strong>(800) 566-1211</strong>
+            </div>
+        </div>
+        <div class="modal-footer" style="justify-content:center;">
+            <button class="btn btn-primary" onclick="closeModal('confirmModal')">Return to Platform</button>
+        </div>
+    </dialog>
+
+    <!-- Application Script -->
     <script src="scripts.js"></script>
-    <script>lucide.createIcons();</script>
 </body>
 </html>
